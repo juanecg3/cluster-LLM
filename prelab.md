@@ -8,14 +8,14 @@ El modelo asignado es Qwen2.5-3B-Instruct en GGUF Q8_0. La configuración oficia
 
 | Dato | Valor / estado |
 |---|---|
-| Tamaño aproximado indicado por las instrucciones del proyecto | 3.3 GB (decimal; estimación) |
-| Tamaño exacto del GGUF | **Pendiente:** identificar archivo y medirlo localmente |
-| SHA-256 del GGUF | **Pendiente:** calcular sobre el archivo exacto antes de cualquier experimento |
-| Repositorio, revisión y URL directa del GGUF | **Pendiente:** no se indicó la fuente; no asumir que todos los GGUF Q8_0 son idénticos |
-| Descarga teórica para 3.3 GB a 100 Mbps | 3.3 × 8 / 100 = 264 s ≈ 4 min 24 s |
-| Descarga teórica para 3.3 GB a 1 000 Mbps | 3.3 × 8 / 1 000 = 26.4 s |
+| Tamaño aproximado indicado por las instrucciones del proyecto | 3.3 GB (decimal; estimación inicial) |
+| Tamaño exacto del GGUF auditado en Colab | 3 616 088 480 bytes (3.616 GB decimal; 3.368 GiB) |
+| SHA-256 del GGUF auditado en Colab | `6dcc22694c8654b045ec40bbe350212b88893fd9010e8474bae5b19a43578ba1` |
+| Repositorio y archivo | [Qwen/Qwen2.5-3B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF), `qwen2.5-3b-instruct-q8_0.gguf`; descarga desde `main`, revisión exacta no registrada |
+| Descarga teórica al tamaño exacto a 100 Mbps | 3.61608848 × 8 / 100 = 289.3 s ≈ 4 min 49 s |
+| Descarga teórica al tamaño exacto a 1 000 Mbps | 3.61608848 × 8 / 1 000 = 28.9 s |
 
-Los tiempos son mínimos teóricos (sin sobrecarga, congestión ni variación del enlace); no fueron medidos. El nombre y el tamaño aproximados no sustituyen la verificación SHA-256.
+Los tiempos son mínimos teóricos basados en el tamaño exacto del archivo (sin sobrecarga, congestión ni variación del enlace); no son mediciones de descarga. El tamaño y SHA-256 se verificaron en Colab para el archivo indicado.
 
 ## 2. KV cache y capacidad de memoria
 
@@ -58,7 +58,7 @@ El examen incluye un BOM ilustrativo de COP 10 820 000 y OPEX anual de COP 3 181
 
 ### Pendientes antes de cerrar el prelab
 
-1. Indicar la URL/revisión del GGUF Q8_0 exacto; medir tamaño y SHA-256 localmente.
+1. Registrar el commit/revisión exacta de Hugging Face usada al descargar; el tamaño y SHA-256 del archivo ya se auditaron.
 2. Registrar versión/commit de llama.cpp y comprobar los argumentos RPC, `--tensor-split`, `--no-mmap` y tipos de KV soportados por esa compilación.
 3. Medir RSS/VSZ, uso por worker, asignación de shards, RTT/caudal y max_ctx real; no sustituirlos por estas estimaciones.
 4. Confirmar el significado de FP8 para C4 y su compatibilidad antes de ejecutarla.
