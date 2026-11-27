@@ -22,6 +22,12 @@ find_cli() {
             return 0
         fi
     done
+    for path in /content/llama.cpp/build-*/bin/llama-cli; do
+        if [[ -x "$path" ]]; then
+            printf '%s\n' "$path"
+            return 0
+        fi
+    done
     command -v llama-cli 2>/dev/null
 }
 

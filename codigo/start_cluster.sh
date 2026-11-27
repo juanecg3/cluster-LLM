@@ -29,6 +29,12 @@ find_bin() {
             return 0
         fi
     done
+    for candidate in /content/llama.cpp/build-*/bin/"$name"; do
+        if [[ -x "$candidate" ]]; then
+            printf '%s\n' "$candidate"
+            return 0
+        fi
+    done
     if command -v "$name" >/dev/null 2>&1; then
         command -v "$name"
         return 0
